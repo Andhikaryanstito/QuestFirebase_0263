@@ -1,4 +1,4 @@
-plugins {
+﻿plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.google.services)
@@ -6,14 +6,10 @@ plugins {
 
 android {
     namespace = "com.example.questfirebase_0263"
-    compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
-        }
-    }
+    compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.example.questfirebase_0263"
+        applicationId = "com.example.questfirebase_263"
         minSdk = 24
         targetSdk = 36
         versionCode = 1
