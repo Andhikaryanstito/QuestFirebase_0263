@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "627320716701",
+    "project_id": "questfirebase0263",
+    "storage_bucket": "questfirebase0263.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:627320716701:android:aa343583b25111382c0374",
+        "android_client_info": {
+          "package_name": "com.example.questfirebase_263"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyChUoPElL4fLTEWaOkgy5oPTUPEJREk8w8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
