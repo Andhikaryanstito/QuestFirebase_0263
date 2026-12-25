@@ -1,4 +1,4 @@
-﻿package com.example.questfirebase_0263.view
+package com.example.questfirebase_0263.view
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -86,7 +86,7 @@ fun HomeScreen(
 @Composable
 fun HomeBody(
     statusUiSiswa: StatusUiSiswa,
-    onSiswaClick: (Int) -> Unit,
+    onSiswaClick: (Int) -> Unit = {},
     retryAction: () -> Unit,
     modifier: Modifier = Modifier
 ) {
