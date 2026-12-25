@@ -42,6 +42,52 @@ import com.example.questfirebase_0263.viewmodel.PenyediaViewModel
 import com.example.questfirebase_0263.viewmodel.StatusUIDetail
 import kotlinx.coroutines.launch
 @Composable
+private fun BodyDetailDataSiswa(
+    statusUIDetail: StatusUIDetail,
+    onDelete: () -> Unit,
+    retryAction: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier.padding(dimensionResource(id = R.dimen.padding_medium)),
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_medium))
+    ) {
+        var deleteConfirmationRequired by rememberSaveable { mutableStateOf(false) }
+        when (statusUIDetail) {
+            is StatusUIDetail.Loading -> LoadingScreen(modifier = Modifier.fillMaxSize())
+            is StatusUIDetail.Success -> {
+                if (statusUIDetail.satusiswa != null) {
+                    DetailDataSiswa(
+                        siswa = statusUIDetail.satusiswa,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    OutlinedButton(
+                        onClick = { deleteConfirmationRequired = true },
+                        shape = MaterialTheme.shapes.small,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(stringResource(R.string.delete))
+                    }
+                    if (deleteConfirmationRequired) {
+                        DeleteConfirmationDialog(
+                            onDeleteConfirm = {
+                                deleteConfirmationRequired = false
+                                onDelete()
+                            },
+                            onDeleteCancel = { deleteConfirmationRequired = false },
+                            modifier = Modifier.padding(dimensionResource(id = R.dimen.padding_medium))
+                        )
+                    }
+                }
+            }
+            is StatusUIDetail.Error -> ErrorScreen(
+                retryAction = retryAction,
+                modifier = Modifier.fillMaxSize()
+            )
+        }
+    }
+}
+@Composable
 fun DetailDataSiswa(
     siswa: Siswa,
     modifier: Modifier = Modifier
