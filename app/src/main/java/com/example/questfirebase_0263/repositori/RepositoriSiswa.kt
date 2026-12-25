@@ -60,11 +60,11 @@ class FirebaseRepositorySiswa : RepositorySiswa {
     }
 
     override suspend fun editSatuSiswa(id: Long, siswa: Siswa) {
-        val querySnapshot = collection.whereEqualTo("id", id).get().await()
-        val docId = querySnapshot.documents.firstOrNull()?.id ?: return
+        val docQuery = collection.whereEqualTo("id", id).get().await()
+        val docId = docQuery.documents.firstOrNull()?.id ?: return
         collection.document(docId).set(
             mapOf(
-                "id" to id,
+                "id" to siswa.id,
                 "nama" to siswa.nama,
                 "alamat" to siswa.alamat,
                 "telpon" to siswa.telpon
