@@ -73,8 +73,8 @@ class FirebaseRepositorySiswa : RepositorySiswa {
     }
 
     override suspend fun hapusSatuSiswa(id: Long) {
-        val querySnapshot = collection.whereEqualTo("id", id).get().await()
-        val docId = querySnapshot.documents.firstOrNull()?.id ?: return
+        val docQuery = collection.whereEqualTo("id", id).get().await()
+        val docId = docQuery.documents.firstOrNull()?.id ?: return
         collection.document(docId).delete().await()
     }
 }
