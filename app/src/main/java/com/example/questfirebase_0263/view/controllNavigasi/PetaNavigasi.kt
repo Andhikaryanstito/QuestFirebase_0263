@@ -9,6 +9,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.questfirebase_0263.view.DetailSiswaScreen
+import com.example.questfirebase_0263.view.EditSiswaScreen
 import com.example.questfirebase_0263.view.EntrySiswaScreen
 import com.example.questfirebase_0263.view.HomeScreen
 import com.example.questfirebase_0263.view.route.DestinasiDetail
@@ -64,6 +65,21 @@ fun HostNavigasi(
                         popUpTo(DestinasiHome.route) { inclusive = true }
                     }
                 }
+            )
+        }
+        composable(
+            route = DestinasiEdit.routeWithArgs,
+            arguments = listOf(navArgument(DestinasiEdit.itemIdArg) {
+                type = NavType.StringType
+            })
+        ) {
+            EditSiswaScreen(
+                navigateBack = {
+                    navController.navigate(DestinasiHome.route) {
+                        popUpTo(DestinasiHome.route) { inclusive = true }
+                    }
+                },
+                onNavigateUp = { navController.navigateUp() }
             )
         }
     }
