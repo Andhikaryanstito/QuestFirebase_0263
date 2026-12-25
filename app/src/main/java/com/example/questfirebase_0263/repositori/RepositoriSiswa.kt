@@ -44,15 +44,17 @@ class FirebaseRepositorySiswa : RepositorySiswa {
 
     override suspend fun getSatuSiswa(id: Long): Siswa? {
         return try {
-            val querySnapshot = collection.whereEqualTo("id", id).get().await()
-            val doc = querySnapshot.documents.firstOrNull() ?: return null
-            Siswa(
-                id = doc.getLong("id")?.toLong() ?: 0,
-                nama = doc.getString("nama") ?: "",
-                alamat = doc.getString("alamat") ?: "",
-                telpon = doc.getString("telpon") ?: ""
-            )
+            val query = collection.whereEqualTo("id", id).get().await()
+            query.documents.firstOrNull()?.let { doc ->
+                Siswa(
+                    id = doc.getLong("id")?.toLong() ?: 0,
+                    nama = doc.getString("nama") ?: "",
+                    alamat = doc.getString("alamat") ?: "",
+                    telpon = doc.getString("telpon") ?: ""
+                )
+            }
         } catch (e: Exception) {
+            println("Gagal baca data siswa : ${e.message}")
             null
         }
     }
